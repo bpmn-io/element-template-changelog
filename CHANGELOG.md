@@ -6,6 +6,8 @@ All notable changes to [@bpmn-io/element-template-changelog](https://github.com/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: allow to configure the `container` to render into
+
 ## 0.1.0
 
 _Initial release._
