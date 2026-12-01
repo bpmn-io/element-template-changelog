@@ -43,6 +43,20 @@ elementTemplates.applyTemplate(element, update.template);
 ```
 
 
+### Configuration
+
+The changelog renders into `document.body`. Configure a `container` (element or selector) to render it elsewhere, e.g. within your application's theme scope:
+
+```javascript
+const modeler = new BpmnModeler({
+  elementTemplateChangelog: {
+    container: '#properties-panel'
+  },
+  ...
+});
+```
+
+
 ## Build and Run
 
 Prepare the project by installing all dependencies:

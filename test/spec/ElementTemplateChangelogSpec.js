@@ -21,10 +21,11 @@ describe('ElementTemplateChangelog', function() {
 
   let diagram, applied;
 
-  function createDiagram() {
+  function createDiagram(config = {}) {
     applied = [];
 
     diagram = new Diagram({
+      ...config,
       modules: [
         TranslateModule,
         ElementTemplateChangelogModule,
@@ -174,6 +175,60 @@ describe('ElementTemplateChangelog', function() {
       // then
       expect(getChangelog()).not.to.exist;
       expect(applied).to.be.empty;
+    });
+
+  });
+
+
+  describe('container', function() {
+
+    let container;
+
+    beforeEach(function() {
+      container = document.createElement('div');
+      container.className = 'app-scope';
+
+      document.body.appendChild(container);
+    });
+
+    afterEach(function() {
+      container.remove();
+    });
+
+
+    it('should render into <document.body> by default', function() {
+
+      // when
+      createDiagram();
+
+      reviewChanges();
+
+      // then
+      expect(getChangelog().parentNode.parentNode).to.equal(document.body);
+    });
+
+
+    it('should render into element', function() {
+
+      // when
+      createDiagram({ elementTemplateChangelog: { container } });
+
+      reviewChanges();
+
+      // then
+      expect(container.contains(getChangelog())).to.be.true;
+    });
+
+
+    it('should render into selector', function() {
+
+      // when
+      createDiagram({ elementTemplateChangelog: { container: '.app-scope' } });
+
+      reviewChanges();
+
+      // then
+      expect(container.contains(getChangelog())).to.be.true;
     });
 
   });
