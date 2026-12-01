@@ -39,7 +39,7 @@
     "@bpmn-io/properties-panel": "^3.60.2",
     "@bpmn-io/theme": "^0.3.0",
     "bpmn-js": "^18.33.1",
-    "bpmn-js-element-templates": "^2.40.3",
+    "bpmn-js-element-templates": "^2.41.0",
     "bpmn-js-properties-panel": "^5.65.4",
     "camunda-bpmn-js-behaviors": "^1.18.0",
     "chai": "^6.3.0",
