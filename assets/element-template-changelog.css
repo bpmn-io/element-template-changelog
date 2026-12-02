@@ -8,10 +8,17 @@
  */
 .bio-theme-parent {
   --bio-surface-overlay: hsl(0, 0%, 100%);
+  --bio-surface-subtle: hsl(225, 10%, 97%);
   --bio-text: hsl(225, 10%, 15%);
+  --bio-text-on-primary: hsl(0, 0%, 100%);
+  --bio-border: hsl(225, 10%, 75%);
   --bio-border-subtle: hsl(225, 10%, 85%);
+  --bio-primary: hsl(205, 100%, 40%);
+  --bio-primary-hover: hsl(205, 100%, 35%);
   --bio-info: hsl(205, 100%, 40%);
+  --bio-focus-ring: hsla(205, 100%, 40%, 0.35);
   --bio-shadow: hsla(0, 0%, 0%, 30%);
+  --bio-radius-md: 3px;
   --bio-radius-lg: 4px;
 }
 
@@ -24,6 +31,16 @@
   --changelog-shadow-color: var(--bio-shadow);
   --changelog-border-radius: var(--bio-radius-lg);
   --changelog-spacing: 16px;
+  --changelog-font-family: Helvetica, Arial, sans-serif;
+  --changelog-focus-ring-color: var(--bio-focus-ring);
+  --changelog-action-background-color: var(--bio-surface-overlay);
+  --changelog-action-hover-background-color: var(--bio-surface-subtle);
+  --changelog-action-border-color: var(--bio-border);
+  --changelog-action-border-radius: var(--bio-radius-md);
+  --changelog-action-color: var(--bio-text);
+  --changelog-primary-action-background-color: var(--bio-primary);
+  --changelog-primary-action-hover-background-color: var(--bio-primary-hover);
+  --changelog-primary-action-color: var(--bio-text-on-primary);
 
   flex-direction: column;
   width: min(640px, calc(100vw - 40px));
@@ -35,7 +52,7 @@
   color: var(--changelog-color);
   border-radius: var(--changelog-border-radius);
   box-shadow: 0 1px 4px var(--changelog-shadow-color);
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: var(--changelog-font-family);
   font-size: 14px;
   line-height: 1.3;
 }
@@ -91,4 +108,41 @@
   justify-content: flex-end;
   margin: 0;
   padding: var(--changelog-spacing);
+}
+
+.element-template-changelog-action {
+  padding: 6px 12px;
+  border: solid 1px var(--changelog-action-border-color);
+  border-radius: var(--changelog-action-border-radius);
+  background: var(--changelog-action-background-color);
+  color: var(--changelog-action-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.element-template-changelog-action:hover {
+  background: var(--changelog-action-hover-background-color);
+}
+
+.element-template-changelog-action-primary {
+  border-color: var(--changelog-primary-action-background-color);
+  background: var(--changelog-primary-action-background-color);
+  color: var(--changelog-primary-action-color);
+}
+
+.element-template-changelog-action-primary:hover {
+  border-color: var(--changelog-primary-action-hover-background-color);
+  background: var(--changelog-primary-action-hover-background-color);
+}
+
+.element-template-changelog-action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--changelog-focus-ring-color);
+}
+
+/* keep focus visible where box-shadow is dropped (e.g. Windows High Contrast) */
+@media (forced-colors: active) {
+  .element-template-changelog-action:focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
