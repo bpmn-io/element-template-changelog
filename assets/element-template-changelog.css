@@ -48,9 +48,11 @@
   background: var(--changelog-backdrop-color);
 }
 
-.element-template-changelog > * {
+.element-template-changelog-title {
   margin: 0;
   padding: var(--changelog-spacing);
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .element-template-changelog-changes {
@@ -58,26 +60,35 @@
   flex-direction: column;
   gap: var(--changelog-spacing);
   min-height: 0;
+  margin: 0;
+  padding: var(--changelog-spacing);
   overflow: auto;
   border-block: solid 1px var(--changelog-border-color);
 }
 
-.element-template-changelog h4 {
+.element-template-changelog-change-title {
   margin: 0;
+  font-size: 14px;
+  font-weight: bold;
 }
 
-.element-template-changelog pre {
+.element-template-changelog-change-text {
   margin: 4px 0 0;
+  font-family: monospace;
+  font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.element-template-changelog a {
+.element-template-changelog-link {
   color: var(--changelog-link-color);
+  text-decoration: underline;
 }
 
 .element-template-changelog-actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
+  margin: 0;
+  padding: var(--changelog-spacing);
 }
