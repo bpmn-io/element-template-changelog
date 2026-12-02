@@ -8,6 +8,7 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: allow to configure the `container` to render into
 * `FIX`: center dialog regardless of CSS resets
+* `FIX`: style dialog elements via dedicated classes, independently of host application styles
 * `FIX`: prefix internal CSS classes with `element-template-changelog-` to prevent collisions with host application styles
 
 ## 0.1.0

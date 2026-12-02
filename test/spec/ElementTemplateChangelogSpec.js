@@ -78,9 +78,9 @@ describe('ElementTemplateChangelog', function() {
       // then
       const changelog = getChangelog();
 
-      expect(changelog.querySelector('h3').textContent).to.eql('Migrate from Legacy REST to REST');
+      expect(changelog.querySelector('.element-template-changelog-title').textContent).to.eql('Migrate from Legacy REST to REST');
 
-      expect(Array.from(changelog.querySelectorAll('h4')).map(h4 => h4.textContent)).to.eql([
+      expect(Array.from(changelog.querySelectorAll('.element-template-changelog-change-title')).map(title => title.textContent)).to.eql([
         'Legacy REST v2',
         'Legacy REST → REST'
       ]);
@@ -90,7 +90,7 @@ describe('ElementTemplateChangelog', function() {
     it('should show text as raw text', function() {
 
       // then
-      const text = getChangelog().querySelectorAll('.element-template-changelog-change pre')[1];
+      const text = getChangelog().querySelectorAll('.element-template-changelog-change-text')[1];
 
       expect(text.textContent).to.eql(changes[1].text);
       expect(text.querySelector('b')).not.to.exist;
@@ -100,7 +100,7 @@ describe('ElementTemplateChangelog', function() {
     it('should link http(s) URLs only', function() {
 
       // then
-      const links = getChangelog().querySelectorAll('.element-template-changelog-changes a');
+      const links = getChangelog().querySelectorAll('.element-template-changelog-link');
 
       expect(links).to.have.length(1);
       expect(links[0].getAttribute('href')).to.eql('https://example.com/docs');
@@ -266,7 +266,7 @@ describe('ElementTemplateChangelog', function() {
     });
 
     // then
-    expect(getChangelog().querySelector('h3').textContent).to.eql('Update Legacy REST to version 3');
+    expect(getChangelog().querySelector('.element-template-changelog-title').textContent).to.eql('Update Legacy REST to version 3');
     expect(document.activeElement.textContent.trim()).to.eql('Update');
   });
 
