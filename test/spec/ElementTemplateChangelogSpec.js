@@ -90,7 +90,7 @@ describe('ElementTemplateChangelog', function() {
     it('should show text as raw text', function() {
 
       // then
-      const text = getChangelog().querySelectorAll('.change pre')[1];
+      const text = getChangelog().querySelectorAll('.element-template-changelog-change pre')[1];
 
       expect(text.textContent).to.eql(changes[1].text);
       expect(text.querySelector('b')).not.to.exist;
@@ -100,7 +100,7 @@ describe('ElementTemplateChangelog', function() {
     it('should link http(s) URLs only', function() {
 
       // then
-      const links = getChangelog().querySelectorAll('.changes a');
+      const links = getChangelog().querySelectorAll('.element-template-changelog-changes a');
 
       expect(links).to.have.length(1);
       expect(links[0].getAttribute('href')).to.eql('https://example.com/docs');
