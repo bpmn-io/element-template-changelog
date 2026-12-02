@@ -7,6 +7,7 @@ All notable changes to [@bpmn-io/element-template-changelog](https://github.com/
 ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: allow to configure the `container` to render into
+* `FIX`: center dialog regardless of CSS resets
 * `FIX`: prefix internal CSS classes with `element-template-changelog-` to prevent collisions with host application styles
 
 ## 0.1.0

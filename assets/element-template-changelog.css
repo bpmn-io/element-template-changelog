@@ -28,6 +28,7 @@
   flex-direction: column;
   width: min(640px, calc(100vw - 40px));
   max-height: 80vh;
+  margin: auto;
   padding: 0;
   border: none;
   background: var(--changelog-background-color);
