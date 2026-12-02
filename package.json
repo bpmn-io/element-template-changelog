@@ -1,6 +1,6 @@
 {
   "name": "@bpmn-io/element-template-changelog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review the changes of element template updates and migrations",
   "type": "module",
   "exports": {
