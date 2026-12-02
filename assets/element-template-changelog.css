@@ -52,7 +52,7 @@
   padding: var(--changelog-spacing);
 }
 
-.element-template-changelog .changes {
+.element-template-changelog-changes {
   display: flex;
   flex-direction: column;
   gap: var(--changelog-spacing);
@@ -75,7 +75,7 @@
   color: var(--changelog-link-color);
 }
 
-.element-template-changelog .actions {
+.element-template-changelog-actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
