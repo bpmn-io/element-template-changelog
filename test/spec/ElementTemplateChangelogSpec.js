@@ -87,6 +87,16 @@ describe('ElementTemplateChangelog', function() {
     });
 
 
+    it('should label dialog without ids', function() {
+
+      // then
+      const changelog = getChangelog();
+
+      expect(changelog.getAttribute('aria-label')).to.eql('Migrate from Legacy REST to REST');
+      expect(changelog.querySelector('[id]')).not.to.exist;
+    });
+
+
     it('should show text as raw text', function() {
 
       // then
