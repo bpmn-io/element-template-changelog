@@ -6,6 +6,8 @@ All notable changes to [@bpmn-io/element-template-changelog](https://github.com/
 
 ___Note:__ Yet to be released changes appear here._
 
+## 0.2.0
+
 * `FEAT`: allow to configure the `container` to render into
 * `FEAT`: style actions as primary and secondary buttons, using theme tokens
 * `FEAT`: allow to theme the font family via `--changelog-font-family`
